@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GitHub Profile Finder</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- Navigation -->
+        <nav class="navbar">
+            <h2>⌘ DevFinder</h2>
+            <a href="https://github.com" target="_blank"
+               rel="noopener noreferrer">GitHub ↗</a>
+        </nav>
+
+        <!-- Hero section -->
+        <header>
+            <span class="tag">DEVELOPER EXPLORER</span>
+
+            <h1>Discover GitHub Developers</h1>
+
+            <p>
+                Explore developer profiles, repositories
+                and open-source projects around the world.
+            </p>
+        </header>
+
+        <!-- Search section -->
+        <form id="searchForm">
+            <input
+                type="text"
+                id="username"
+                placeholder="Enter GitHub username..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit">Search Profile</button>
+        </form>
+
+        <!-- Status message -->
+        <p id="message" aria-live="polite"></p>
+
+        <!-- Profile result -->
+        <section id="profile"></section>
+
+        <!-- Repository heading and sorting -->
+        <section id="repoSection" hidden>
+
+            <div class="repo-heading">
+                <div>
+                    <h2>Repositories</h2>
+                    <p>Explore public projects</p>
+                </div>
+
+                <select id="sortRepos">
+                    <option value="stars">Most Stars</option>
+                    <option value="updated">Recently Updated</option>
+                    <option value="name">Name</option>
+                </select>
+            </div>
+
+            <div id="repositories" class="repo-grid"></div>
+
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            Built with HTML, CSS & JavaScript
+            <br>
+            Powered by GitHub API
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

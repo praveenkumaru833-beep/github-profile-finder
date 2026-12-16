@@ -1,0 +1,380 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', Arial, sans-serif;
+    background: #080b16;
+    color: #fff;
+    min-height: 100vh;
+    padding: 50px 20px;
+    overflow-x: hidden;
+}
+
+/* Animated background */
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: #6c3cff;
+    filter: blur(180px);
+    opacity: 0.25;
+    top: -150px;
+    left: -150px;
+    z-index: -1;
+    animation: float 8s ease-in-out infinite alternate;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: #0077ff;
+    filter: blur(160px);
+    opacity: 0.2;
+    bottom: -150px;
+    right: -100px;
+    z-index: -1;
+    animation: float 10s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes float {
+    from {
+        transform: translate(0, 0);
+    }
+    to {
+        transform: translate(80px, 60px);
+    }
+}
+
+.container {
+    max-width: 950px;
+    margin: auto;
+}
+
+/* Header */
+header {
+    text-align: center;
+    margin-bottom: 40px;
+    animation: fadeDown 0.8s ease;
+}
+
+header h1 {
+    font-size: clamp(30px, 5vw, 46px);
+    margin-bottom: 12px;
+    background: linear-gradient(90deg, #fff, #a78bfa, #60a5fa);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+header p {
+    color: #a1a1aa;
+    font-size: 15px;
+}
+
+/* Search form */
+form {
+    display: flex;
+    gap: 12px;
+    max-width: 650px;
+    margin: 0 auto 25px;
+    padding: 8px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px;
+    backdrop-filter: blur(15px);
+    transition: 0.3s;
+}
+
+form:focus-within {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 20px rgba(139,92,246,0.25);
+}
+
+input {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: white;
+    font-size: 15px;
+}
+
+input::placeholder {
+    color: #777;
+}
+
+button {
+    padding: 14px 25px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(124,58,237,0.4);
+}
+
+/* Messages */
+#message {
+    text-align: center;
+    color: #a1a1aa;
+    margin: 20px 0;
+}
+
+/* Profile and repository cards */
+.profile-card,
+.repo-card {
+    background: rgba(255,255,255,0.055);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(18px);
+    border-radius: 18px;
+    padding: 25px;
+    margin-top: 22px;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+    animation: fadeUp 0.6s ease both;
+    transition: transform 0.3s, border-color 0.3s;
+}
+
+.profile-card:hover,
+.repo-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(139,92,246,0.6);
+}
+
+.profile-card img {
+    width: 115px;
+    height: 115px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #8b5cf6;
+    margin-bottom: 18px;
+    box-shadow: 0 0 25px rgba(139,92,246,0.3);
+}
+
+.profile-card h2 {
+    margin-bottom: 10px;
+    font-size: 25px;
+}
+
+.profile-card p {
+    color: #b4b4c0;
+    margin: 10px 0;
+    line-height: 1.6;
+}
+
+.profile-card a,
+.repo-card a {
+    color: #a78bfa;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.profile-card a:hover,
+.repo-card a:hover {
+    color: #60a5fa;
+}
+
+/* Stats */
+.stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.stats p {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 12px 18px;
+    border-radius: 10px;
+}
+
+/* Repository cards */
+.repo-card h3 {
+    margin-bottom: 12px;
+}
+
+.repo-card p {
+    color: #a1a1aa;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+/* Animations */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    body {
+        padding: 35px 15px;
+    }
+
+    form {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .profile-card,
+    .repo-card {
+        padding: 18px;
+    }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* Navigation */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 75px;
+}
+
+.navbar h2 {
+    font-size: 22px;
+    color: #a78bfa;
+}
+
+.navbar a {
+    color: #c4b5fd;
+    text-decoration: none;
+}
+
+/* Hero section */
+header .tag {
+    display: inline-block;
+    color: #a78bfa;
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    padding: 7px 13px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 18px;
+}
+
+/* Repository heading */
+.repo-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 45px 0 20px;
+}
+
+.repo-heading p {
+    color: #a1a1aa;
+    margin-top: 7px;
+}
+
+#sortRepos {
+    padding: 11px;
+    background: #161b22;
+    color: white;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+}
+
+/* Repository grid */
+.repo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.repo-card {
+    margin-top: 0;
+    min-width: 0;
+}
+
+.repo-card h3 {
+    overflow-wrap: anywhere;
+}
+
+.repo-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: #a1a1aa;
+    font-size: 13px;
+    margin-top: 18px;
+}
+
+.language-badge {
+    display: inline-block;
+    background: rgba(139, 92, 246, 0.15);
+    color: #c4b5fd;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+footer {
+    text-align: center;
+    color: #71717a;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-top: 65px;
+}
+
+@media (max-width: 600px) {
+    .navbar {
+        margin-bottom: 50px;
+    }
+
+    .repo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .repo-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
