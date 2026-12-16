@@ -1,4 +1,3 @@
-
 # 🚀 GitHub Profile Finder
 
 A modern and responsive web application that allows users to search GitHub developers by username and explore their profiles and public repositories using the GitHub REST API.
@@ -23,12 +22,12 @@ GitHub Profile Finder is built using HTML, CSS, and Vanilla JavaScript. It fetch
 
 ## 🛠️ Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Application structure |
-| CSS3 | Styling, animations and responsive design |
-| JavaScript ES6+ | Application functionality |
-| GitHub REST API | Fetch GitHub user and repository data |
+| Technology      | Purpose                                   |
+| --------------- | ----------------------------------------- |
+| HTML5           | Application structure                     |
+| CSS3            | Styling, animations and responsive design |
+| JavaScript ES6+ | Application functionality                 |
+| GitHub REST API | Fetch GitHub user and repository data     |
 
 ## 📂 Project Structure
 
@@ -43,7 +42,7 @@ github-profile-finder/
 
 1. Clone this repository:
 
-   git clone YOUR_REPOSITORY_URL
+git clone https://github.com/praveenkumaru833-beep/github-profile-finder.git
 
 2. Open the project folder in VS Code.
 
@@ -89,7 +88,7 @@ Praveen Kumar U.
 
 GitHub: https://github.com/praveenkumaru833-beep
 
-LinkedIn: Add your LinkedIn profile URL here
+LinkedIn:https://www.linkedin.com/in/praveen-kumar-u-89a236349/
 
 ---
 
